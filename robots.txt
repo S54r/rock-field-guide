@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://s54r.github.io/rock-field-guide/sitemap.xml

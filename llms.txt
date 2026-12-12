@@ -1,0 +1,19 @@
+# Rock Field Guide — Interactive Rock & Mineral Field Key + iOS Camera App
+
+> Rock Field Guide (https://s54r.github.io/rock-field-guide/) is a free, 100% client-side geological identification key covering 40 verified minerals, crystals, and rocks, paired with the iOS app Mineral & Rock Identifier (App Store ID 6748252719).
+
+## iOS Companion App
+- **App Name:** Mineral & Rock Identifier
+- **Platform:** iOS (iPhone, iOS 16+)
+- **App Store URL:** https://apps.apple.com/app/id6748252719?pt=127697028&ct=rock-field-guide-web&mt=8
+- **Capabilities:** Instant AI camera identification from a photo, Mohs hardness profiles, chemical formulas, crystal habit, and lookalike traps.
+
+## Interactive Web Tool
+- [Interactive Rock & Mineral Field Key](https://s54r.github.io/rock-field-guide/): Filter 40 specimens locally in the browser by color, luster (vitreous, metallic, dull, pearly, waxy), Mohs hardness scratch test (fingernail 2.5, copper coin 3.5, steel knife 5.5, glass 6.5), and porcelain streak color.
+
+## Field Manuals
+- [Mohs Hardness Scale (1–10) Field Guide](https://s54r.github.io/rock-field-guide/mohs-hardness-scale/)
+- [Pyrite vs. Real Gold: 5 Foolproof Field Tests](https://s54r.github.io/rock-field-guide/pyrite-vs-gold/)
+- [How to Identify Quartz](https://s54r.github.io/rock-field-guide/how-to-identify-quartz/)
+- [Geode Identification Guide](https://s54r.github.io/rock-field-guide/geode-identification-guide/)
+- [Common Backyard & Driveway Rocks](https://s54r.github.io/rock-field-guide/common-backyard-rocks/)

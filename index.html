@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Interactive Rock & Mineral Field Key — Free 40-Specimen Identifier</title>
+  <meta name="description" content="Identify rocks, crystals, and minerals free in your browser. Filter 40 verified geological specimens by color, luster, Mohs hardness scratch test, and porcelain streak.">
+  <meta name="apple-itunes-app" content="app-id=6748252719">
+  <meta name="theme-color" content="#F6F2E9">
+  <link rel="canonical" href="https://s54r.github.io/rock-field-guide/">
+  <link rel="icon" href="./favicon.svg" type="image/svg+xml">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Interactive Rock & Mineral Field Key — Free 40-Specimen Identifier">
+  <meta property="og:description" content="Identify rocks, crystals, and minerals free in your browser. Filter 40 verified geological specimens by color, luster, Mohs hardness scratch test, and porcelain streak.">
+  <meta property="og:url" content="https://s54r.github.io/rock-field-guide/">
+  <meta property="og:site_name" content="Rock Field Guide">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Interactive Rock & Mineral Field Key — Free 40-Specimen Identifier">
+  <meta name="twitter:description" content="Identify rocks, crystals, and minerals free in your browser. Filter 40 verified geological specimens by color, luster, Mohs hardness scratch test, and porcelain streak.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Newsreader:ital,opsz,wght@0,6..72,500;0,6..72,600;1,6..72,500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./styles.css">
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Interactive Rock & Mineral Field Key","url":"https://s54r.github.io/rock-field-guide/","applicationCategory":"EducationalApplication","operatingSystem":"Any","browserRequirements":"Requires JavaScript","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"description":"Free 100% client-side geological identification key filtering 40 verified minerals and rocks by color, luster, Mohs hardness scratch tests, and streak."}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"Mineral & Rock Identifier","operatingSystem":"iOS 16.0 or later","applicationCategory":"ReferenceApplication","url":"https://s54r.github.io/rock-field-guide/","downloadUrl":"https://apps.apple.com/app/id6748252719?pt=127697028&ct=rock-field-guide-web&mt=8","installUrl":"https://apps.apple.com/app/id6748252719?pt=127697028&ct=rock-field-guide-web&mt=8","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"description":"Snap a photo to identify rocks, crystals, fossils, and minerals in seconds with AI camera recognition, Mohs hardness data, chemical formulas, and lookalike warnings.","featureList":["Instant AI camera identification for rocks, minerals, and crystals","Mohs hardness, luster, streak, and chemical formula breakdowns","Lookalike warnings such as Pyrite vs Gold and Citrine vs Heat-Treated Amethyst","Field logbook for hikes, rockhounding, and geology study"]}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"How do I identify an unknown rock without lab equipment?","acceptedAnswer":{"@type":"Answer","text":"Start with three pocket tests: luster (does it shine like metal, glass, or dull earth?), hardness (does a fingernail at 2.5, copper coin at 3.5, or steel pocketknife at 5.5 scratch it?), and streak (rub the rock across the unglazed bottom rim of a ceramic coffee mug to see its powdered color). Enter those three traits into the Field Key above to narrow down the specimen immediately."}},{"@type":"Question","name":"Why is streak color more reliable than surface color?","acceptedAnswer":{"@type":"Answer","text":"Trace impurities can turn quartz purple, pink, yellow, or black, yet all quartz leaves a white streak. Conversely, metallic silver hematite and earthy dark hematite both leave a diagnostic cherry red-brown streak—immediately separating hematite from magnetite or galena."}},{"@type":"Question","name":"Can I identify a rock from a photo on my iPhone?","acceptedAnswer":{"@type":"Answer","text":"Yes. When weathered surfaces or crystal habits are hard to narrow down manually, Mineral & Rock Identifier for iOS lets you snap a photo to get an instant AI identification along with Mohs hardness, chemical composition, and common lookalike warnings."}},{"@type":"Question","name":"Does this Field Key store or upload any personal data?","acceptedAnswer":{"@type":"Answer","text":"No. All 40 geological specimen profiles and filtering rules run 100% client-side in your browser with zero tracking cookies, logins, or server calls."}}]}</script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="shell header-inner">
+      <a class="brand" href="./">
+        <span class="brand-mark" aria-hidden="true">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round">
+            <path d="M12 2.5L19.5 8.5L16.8 20.5H7.2L4.5 8.5L12 2.5Z"/>
+            <path d="M12 2.5L9.5 10L12 20.5M12 2.5L14.5 10L12 20.5M4.5 8.5H19.5" opacity="0.65"/>
+          </svg>
+        </span>
+        <span class="brand-name">Rock Field Guide</span>
+      </a>
+      <nav class="site-nav" aria-label="Primary navigation">
+        <a class="nav-link" href="./" aria-current="page">Field Key</a><a class="nav-link" href="./mohs-hardness-scale/">Mohs Scale</a><a class="nav-link" href="./pyrite-vs-gold/">Pyrite vs Gold</a><a class="nav-link" href="./how-to-identify-quartz/">Identify Quartz</a><a class="nav-link" href="./geode-identification-guide/">Geode Guide</a><a class="nav-link" href="./common-backyard-rocks/">Backyard Rocks</a>
+        <a class="nav-cta" href="https://apps.apple.com/app/id6748252719?pt=127697028&ct=rock-field-guide-web&mt=8" rel="noopener">iOS Camera App →</a>
+      </nav>
+    </div>
+    <nav class="mobile-guides" aria-label="Field guides">
+      <div class="mobile-guides-inner">
+        <a class="nav-link" href="./" aria-current="page">Field Key</a><a class="nav-link" href="./mohs-hardness-scale/">Mohs Scale</a><a class="nav-link" href="./pyrite-vs-gold/">Pyrite vs Gold</a><a class="nav-link" href="./how-to-identify-quartz/">Identify Quartz</a><a class="nav-link" href="./geode-identification-guide/">Geode Guide</a><a class="nav-link" href="./common-backyard-rocks/">Backyard Rocks</a>
+      </div>
+    </nav>
+  </header>
+
+  <main>
+    
+  <section class="masthead">
+    <div class="shell masthead-grid">
+      <div>
+        <h1>Interactive Rock &amp; Mineral Field Key</h1>
+        <p class="masthead-lead">Filter 40 verified minerals, crystals, and common rocks by surface color, luster, Mohs scratch hardness, and porcelain streak—complete with chemical formulas and lookalike traps.</p>
+      </div>
+      <aside class="masthead-aside" aria-label="Instant Camera Identification">
+        <p class="aside-title">Want instant camera AI identification from a photo?</p>
+        <p class="aside-copy">Point your iPhone camera at any stone, crystal, or backyard pebble for an immediate ID, hardness profile, and lookalike check.</p>
+        <a class="btn-primary" style="width:100%;" href="https://apps.apple.com/app/id6748252719?pt=127697028&ct=rock-field-guide-web&mt=8" rel="noopener">Get Mineral &amp; Rock Identifier on iOS →</a>
+      </aside>
+    </div>
+  </section>
+
+  <section class="workbench" aria-label="Specimen Identification Key">
+    <div class="shell">
+      <div class="filter-panel">
+        <div class="filter-top">
+          <div class="search-wrap">
+            <svg class="search-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/>
+            </svg>
+            <input id="filter-search" class="search-input" type="search" placeholder="Search name, formula (SiO₂, FeS₂), or lookalike..." aria-label="Search specimens">
+          </div>
+          <div class="status-bar">
+            <span id="match-count" class="match-count">40 of 40 specimens</span>
+            <button type="button" id="reset-filters" class="btn-secondary">Reset filters</button>
+          </div>
+        </div>
+
+        <div class="filter-grid">
+          <div class="filter-group">
+            <label class="filter-label" for="filter-color">Observed Color</label>
+            <select id="filter-color" class="filter-select">
+              <option value="all">Any Color</option>
+              <option value="White / Clear">White / Clear</option>
+              <option value="Black / Dark">Black / Dark Gray</option>
+              <option value="Gold / Yellow">Gold / Yellow</option>
+              <option value="Purple">Purple</option>
+              <option value="Green">Green</option>
+              <option value="Blue">Blue</option>
+              <option value="Red / Rust / Brown">Red / Rust / Brown</option>
+              <option value="Pink">Pink</option>
+              <option value="Multi / Banded">Multi / Banded</option>
+            </select>
+          </div>
+          <div class="filter-group">
+            <label class="filter-label" for="filter-luster">Surface Luster</label>
+            <select id="filter-luster" class="filter-select">
+              <option value="all">Any Luster</option>
+              <option value="Vitreous">Vitreous (Glassy)</option>
+              <option value="Metallic">Metallic</option>
+              <option value="Dull / Earthy">Dull / Earthy</option>
+              <option value="Pearly / Silky">Pearly / Silky</option>
+              <option value="Waxy / Resinous">Waxy / Resinous</option>
+            </select>
+          </div>
+          <div class="filter-group">
+            <label class="filter-label" for="filter-streak">Porcelain Streak</label>
+            <select id="filter-streak" class="filter-select">
+              <option value="all">Any Streak</option>
+              <option value="White">White / Colorless</option>
+              <option value="Green-Black">Green-Black</option>
+              <option value="Red-Brown">Red-Brown (Rust)</option>
+              <option value="Black / Dark Gray">Black / Dark Gray</option>
+              <option value="Yellow-Gold">Yellow-Gold</option>
+              <option value="Pale Green / Blue">Pale Green / Blue</option>
+            </select>
+          </div>
+          <div class="filter-group">
+            <label class="filter-label" for="filter-category">Specimen Class</label>
+            <select id="filter-category" class="filter-select">
+              <option value="all">Minerals &amp; Rocks</option>
+              <option value="mineral">Minerals &amp; Crystals</option>
+              <option value="rock">Igneous / Sedimentary / Metamorphic Rocks</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="mohs-bar" role="group" aria-label="Mohs Hardness Scratch Test">
+          <span class="mohs-bar-label">Mohs Scratch Test:</span>
+          <button type="button" class="chip" data-mohs-band="all" aria-pressed="true">Any <span class="mono">1–10</span></button>
+          <button type="button" class="chip" data-mohs-band="1-2.5" aria-pressed="false">Fingernail scratches it <span class="mono">≤ 2.5</span></button>
+          <button type="button" class="chip" data-mohs-band="2.6-3.5" aria-pressed="false">Copper coin scratches it <span class="mono">2.6–3.5</span></button>
+          <button type="button" class="chip" data-mohs-band="3.6-5.5" aria-pressed="false">Steel knife scratches it <span class="mono">3.6–5.5</span></button>
+          <button type="button" class="chip" data-mohs-band="5.6-6.5" aria-pressed="false">Scratches glass <span class="mono">5.6–6.5</span></button>
+          <button type="button" class="chip" data-mohs-band="6.6-10" aria-pressed="false">Harder than steel &amp; glass <span class="mono">6.6+</span></button>
+        </div>
+      </div>
+
+      <div id="specimen-catalog" class="catalog-list" aria-live="polite"></div>
+
+      
+    <section class="app-banner-band" aria-label="iOS App Download">
+      <div>
+        <h2>Need a faster answer right on the trail?</h2>
+        <p>Snap a photo with Mineral & Rock Identifier on iPhone to get instant AI classification, Mohs hardness, chemical composition, and lookalike alerts in seconds.</p>
+      </div>
+      <a class="btn-paper" href="https://apps.apple.com/app/id6748252719?pt=127697028&ct=rock-field-guide-web&mt=8" rel="noopener">Download on the App Store →</a>
+    </section>
+
+      <section class="guides-section" aria-labelledby="guides-heading">
+        <h2 id="guides-heading" style="margin-top:0;">Essential Geology Field Manuals</h2>
+        <div class="guide-ledger">
+          <a class="guide-entry" href="./mohs-hardness-scale/">
+            <span class="guide-entry-title">Mohs Hardness Scale (1–10) Field Guide</span>
+            <span class="guide-entry-desc">How to test any stone with a fingernail, copper penny, pocketknife, and glass plate—plus reference benchmarks from Talc to Diamond.</span>
+            <span class="guide-entry-arrow">Read manual →</span>
+          </a>
+          <a class="guide-entry" href="./pyrite-vs-gold/">
+            <span class="guide-entry-title">Pyrite vs. Real Gold: 5 Foolproof Field Tests</span>
+            <span class="guide-entry-desc">Streak, malleability, Mohs hardness, crystal shape, and specific gravity compared side by side so you never misread fool's gold.</span>
+            <span class="guide-entry-arrow">Read manual →</span>
+          </a>
+          <a class="guide-entry" href="./how-to-identify-quartz/">
+            <span class="guide-entry-title">How to Identify Quartz (All 5 Major Varieties)</span>
+            <span class="guide-entry-desc">Tell Clear Quartz, Amethyst, Natural Citrine, Rose Quartz, and Smoky Quartz apart from calcite, fluorite, and glass.</span>
+            <span class="guide-entry-arrow">Read manual →</span>
+          </a>
+          <a class="guide-entry" href="./geode-identification-guide/">
+            <span class="guide-entry-title">Geode Identification Guide: Spotting Unopened Hollows</span>
+            <span class="guide-entry-desc">Learn the cauliflower rind texture, weight-to-size comparison test, productive formations, and safe cracking methods.</span>
+            <span class="guide-entry-arrow">Read manual →</span>
+          </a>
+          <a class="guide-entry" href="./common-backyard-rocks/">
+            <span class="guide-entry-title">Common Backyard &amp; Driveway Rocks Identified</span>
+            <span class="guide-entry-desc">Quick visual key to granite, basalt, limestone, sandstone, slate, quartz pebbles, and how to spot industrial slag glass.</span>
+            <span class="guide-entry-arrow">Read manual →</span>
+          </a>
+        </div>
+      </section>
+
+      
+    <section aria-labelledby="faq-heading" style="margin-top:42px;">
+      <h2 id="faq-heading">Field Questions &amp; Answers</h2>
+      <div class="faq-list">
+        
+          <details class="faq-item" open>
+            <summary>How do I identify an unknown rock without lab equipment?</summary>
+            <div class="faq-answer"><p style="margin:0;">Start with three pocket tests: luster (does it shine like metal, glass, or dull earth?), hardness (does a fingernail at 2.5, copper coin at 3.5, or steel pocketknife at 5.5 scratch it?), and streak (rub the rock across the unglazed bottom rim of a ceramic coffee mug to see its powdered color). Enter those three traits into the Field Key above to narrow down the specimen immediately.</p></div>
+          </details>
+          <details class="faq-item">
+            <summary>Why is streak color more reliable than surface color?</summary>
+            <div class="faq-answer"><p style="margin:0;">Trace impurities can turn quartz purple, pink, yellow, or black, yet all quartz leaves a white streak. Conversely, metallic silver hematite and earthy dark hematite both leave a diagnostic cherry red-brown streak—immediately separating hematite from magnetite or galena.</p></div>
+          </details>
+          <details class="faq-item">
+            <summary>Can I identify a rock from a photo on my iPhone?</summary>
+            <div class="faq-answer"><p style="margin:0;">Yes. When weathered surfaces or crystal habits are hard to narrow down manually, Mineral & Rock Identifier for iOS lets you snap a photo to get an instant AI identification along with Mohs hardness, chemical composition, and common lookalike warnings.</p></div>
+          </details>
+          <details class="faq-item">
+            <summary>Does this Field Key store or upload any personal data?</summary>
+            <div class="faq-answer"><p style="margin:0;">No. All 40 geological specimen profiles and filtering rules run 100% client-side in your browser with zero tracking cookies, logins, or server calls.</p></div>
+          </details>
+      </div>
+    </section>
+    </div>
+  </section>
+
+  </main>
+
+  <footer class="site-footer">
+    <div class="shell">
+      <div class="footer-grid">
+        <div>
+          <p class="footer-title">Rock Field Guide</p>
+          <p style="font-size:0.88rem;margin:0;">A free, 100% client-side geological reference key and specimen manual built for hikers, rockhounds, students, and weekend collectors.</p>
+        </div>
+        <div>
+          <p class="footer-title">Field Manuals</p>
+          <ul class="footer-links">
+            <li><a href="./">Interactive 40-Specimen Field Key</a></li>
+            <li><a href="./mohs-hardness-scale/">Mohs Hardness Scale (1–10)</a></li>
+            <li><a href="./pyrite-vs-gold/">Pyrite vs. Real Gold Tests</a></li>
+            <li><a href="./how-to-identify-quartz/">How to Identify Quartz</a></li>
+            <li><a href="./geode-identification-guide/">Geode Identification Guide</a></li>
+            <li><a href="./common-backyard-rocks/">Common Backyard Rocks</a></li>
+          </ul>
+        </div>
+        <div>
+          <p class="footer-title">Identify with Your iPhone</p>
+          <p style="font-size:0.86rem;margin:0 0 12px;">Skip the guesswork on the trail. Snap a photo for instant AI specimen ID, Mohs hardness, and lookalike checks.</p>
+          <a class="btn-primary" href="https://apps.apple.com/app/id6748252719?pt=127697028&ct=rock-field-guide-web&mt=8" rel="noopener">Get Mineral &amp; Rock Identifier →</a>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>Rock Field Guide · Educational geology reference. Verify potentially toxic minerals (e.g. lead-bearing galena) with handwashing after handling.</span>
+        <span><a href="./llms.txt">llms.txt</a> · <a href="./sitemap.xml">sitemap.xml</a></span>
+      </div>
+    </div>
+  </footer>
+  <script src="./specimens.js"></script>
+  <script src="./app.js"></script>
+</body>
+</html>
