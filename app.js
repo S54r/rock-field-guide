@@ -1,5 +1,44 @@
 (function () {
-  const APP_URL = "https://apps.apple.com/app/id6748252719?pt=127697028&ct=rock-field-guide-web&mt=8";
+  const DEFAULT_I18N = {
+    appUrl: "https://apps.apple.com/app/id6748252719?pt=127697028&ct=rock-field-guide-web&mt=8",
+    countText: (n, total) => `${n} of ${total} specimens`,
+    emptyTitle: "No specimen matches every active filter",
+    emptyCopy: "Field samples often vary in surface color or weathering rind. Broaden your color or streak filter—or snap a quick photo for visual AI identification.",
+    resetBtn: "Reset all filters",
+    emptyCta: "Identify from a photo on iOS →",
+    mohsLabel: "Mohs",
+    lusterLabel: "Luster",
+    streakLabel: "Streak",
+    formulaLabel: "Chemical Formula",
+    mohsSgLabel: "Mohs Hardness / Specific Gravity",
+    sgPrefix: "SG",
+    lusterStreakLabel: "Luster & Streak",
+    streakSuffix: "streak",
+    cleavageHabitLabel: "Cleavage / Crystal Habit",
+    keyFieldTestLabel: "Key field test:",
+    lookalikePrefix: "Lookalike Trap:",
+    holdingTitle: (name) => `Holding a sample like ${name}?`,
+    holdingCopy: "Want instant camera AI identification from a photo—plus hardness, origin, and lookalike checks right on the trail?",
+    holdingCta: "Get Mineral & Rock Identifier on iOS →"
+  };
+
+  const rawI18n = window.ROCK_I18N || {};
+  const i18n = {
+    ...DEFAULT_I18N,
+    ...rawI18n,
+    countText: typeof rawI18n.countText === "function"
+      ? rawI18n.countText
+      : (rawI18n.countTemplate
+        ? (n, total) => rawI18n.countTemplate.replace("{n}", n).replace("{total}", total)
+        : DEFAULT_I18N.countText),
+    holdingTitle: typeof rawI18n.holdingTitle === "function"
+      ? rawI18n.holdingTitle
+      : (rawI18n.holdingTitleTemplate
+        ? (name) => rawI18n.holdingTitleTemplate.replace("{name}", name)
+        : DEFAULT_I18N.holdingTitle)
+  };
+
+  const APP_URL = i18n.appUrl;
   const specimens = window.ROCK_SPECIMENS || [];
 
   const listEl = document.getElementById("specimen-catalog");
@@ -50,17 +89,22 @@
   function filterSpecimens() {
     const q = state.query.trim().toLowerCase();
     return specimens.filter((s) => {
-      if (state.color !== "all" && !s.colors.includes(state.color)) return false;
-      if (state.luster !== "all" && s.luster !== state.luster) return false;
-      if (state.streak !== "all" && s.streak !== state.streak) return false;
+      const colorList = s.colorKeys || s.colors || [];
+      const lusterVal = s.lusterKey || s.luster;
+      const streakVal = s.streakKey || s.streak;
+      if (state.color !== "all" && !colorList.includes(state.color)) return false;
+      if (state.luster !== "all" && lusterVal !== state.luster) return false;
+      if (state.streak !== "all" && streakVal !== state.streak) return false;
       if (state.category !== "all") {
-        const isRock = /Rock|Volcanic|Fossil|Nodule/i.test(s.category);
+        const isRock = typeof s.isRock === "boolean"
+          ? s.isRock
+          : /Rock|Volcanic|Fossil|Nodule/i.test(s.category);
         if (state.category === "rock" && !isRock) return false;
         if (state.category === "mineral" && isRock) return false;
       }
       if (!matchesMohs(s, state.mohsBand)) return false;
       if (q) {
-        const hay = `${s.name} ${s.category} ${s.formula} ${s.luster} ${s.streak} ${s.colors.join(" ")} ${s.fieldTest} ${s.lookalikeTitle} ${s.lookalikeNote}`.toLowerCase();
+        const hay = `${s.name} ${s.category} ${s.formula} ${s.luster} ${s.streak} ${(s.colors || []).join(" ")} ${s.fieldTest} ${s.lookalikeTitle} ${s.lookalikeNote}`.toLowerCase();
         if (!hay.includes(q)) return false;
       }
       return true;
@@ -69,16 +113,16 @@
 
   function render() {
     const results = filterSpecimens();
-    countEl.textContent = `${results.length} of ${specimens.length} specimens`;
+    countEl.textContent = i18n.countText(results.length, specimens.length);
 
     if (results.length === 0) {
       listEl.innerHTML = `
         <div class="empty-state">
-          <h3>No specimen matches every active filter</h3>
-          <p>Field samples often vary in surface color or weathering rind. Broaden your color or streak filter—or snap a quick photo for visual AI identification.</p>
+          <h3>${i18n.emptyTitle}</h3>
+          <p>${i18n.emptyCopy}</p>
           <div style="display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:16px;">
-            <button type="button" class="btn-secondary" id="empty-reset">Reset all filters</button>
-            <a class="btn-primary" href="${APP_URL}" rel="noopener">Identify from a photo on iOS →</a>
+            <button type="button" class="btn-secondary" id="empty-reset">${i18n.resetBtn}</button>
+            <a class="btn-primary" href="${APP_URL}" rel="noopener">${i18n.emptyCta}</a>
           </div>
         </div>`;
       const btn = document.getElementById("empty-reset");
@@ -100,15 +144,15 @@
               </span>
             </span>
             <span class="spec-cell">
-              <span class="cell-k">Mohs</span>
+              <span class="cell-k">${i18n.mohsLabel}</span>
               <span class="cell-v mono">${s.mohsLabel}</span>
             </span>
             <span class="spec-cell hide-sm">
-              <span class="cell-k">Luster</span>
+              <span class="cell-k">${i18n.lusterLabel}</span>
               <span class="cell-v">${s.luster}</span>
             </span>
             <span class="spec-cell hide-md">
-              <span class="cell-k">Streak</span>
+              <span class="cell-k">${i18n.streakLabel}</span>
               <span class="cell-v">${s.streak}</span>
             </span>
             <span class="hide-md">
@@ -121,32 +165,32 @@
               <div>
                 <div class="plate-specs">
                   <div class="spec-cell">
-                    <span class="cell-k">Chemical Formula</span>
+                    <span class="cell-k">${i18n.formulaLabel}</span>
                     <span class="cell-v mono">${s.formula}</span>
                   </div>
                   <div class="spec-cell">
-                    <span class="cell-k">Mohs Hardness / Specific Gravity</span>
-                    <span class="cell-v mono">${s.mohsLabel} &nbsp;/&nbsp; SG ${s.sg}</span>
+                    <span class="cell-k">${i18n.mohsSgLabel}</span>
+                    <span class="cell-v mono">${s.mohsLabel} &nbsp;/&nbsp; ${i18n.sgPrefix} ${s.sg}</span>
                   </div>
                   <div class="spec-cell">
-                    <span class="cell-k">Luster &amp; Streak</span>
-                    <span class="cell-v">${s.luster} · ${s.streak} streak</span>
+                    <span class="cell-k">${i18n.lusterStreakLabel}</span>
+                    <span class="cell-v">${s.luster} · ${s.streak}${i18n.streakSuffix ? " " + i18n.streakSuffix : ""}</span>
                   </div>
                   <div class="spec-cell">
-                    <span class="cell-k">Cleavage / Crystal Habit</span>
+                    <span class="cell-k">${i18n.cleavageHabitLabel}</span>
                     <span class="cell-v">${s.cleavage} — ${s.habit}</span>
                   </div>
                 </div>
-                <p class="plate-field-test"><strong>Key field test:</strong> ${s.fieldTest}</p>
+                <p class="plate-field-test"><strong>${i18n.keyFieldTestLabel}</strong> ${s.fieldTest}</p>
                 <div class="plate-trap-box">
-                  <p class="plate-trap-title">Lookalike Trap: ${s.lookalikeTitle}</p>
+                  <p class="plate-trap-title">${i18n.lookalikePrefix} ${s.lookalikeTitle}</p>
                   <p class="plate-trap-body">${s.lookalikeNote}</p>
                 </div>
               </div>
               <div class="plate-cta">
-                <p class="plate-cta-title">Holding a sample like ${s.name}?</p>
-                <p class="plate-cta-copy">Want instant camera AI identification from a photo—plus hardness, origin, and lookalike checks right on the trail?</p>
-                <a class="btn-primary" style="width:100%;" href="${APP_URL}" rel="noopener">Get Mineral &amp; Rock Identifier on iOS →</a>
+                <p class="plate-cta-title">${i18n.holdingTitle(s.name)}</p>
+                <p class="plate-cta-copy">${i18n.holdingCopy}</p>
+                <a class="btn-primary" style="width:100%;" href="${APP_URL}" rel="noopener">${i18n.holdingCta}</a>
               </div>
             </div>
           </div>
@@ -215,7 +259,7 @@
   }
 
   if (!applyHash()) {
-    state.openId = "pyrite";
+    state.openId = specimens.some((s) => s.id === "pyrite") ? "pyrite" : (specimens[0]?.id || null);
     render();
   }
   window.addEventListener("hashchange", applyHash);
